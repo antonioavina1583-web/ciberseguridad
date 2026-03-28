@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciberseguridad CGDL | Alfabetización Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#003366', // Azul institucional
+                            light: '#e6f0fa',
+                            accent: '#ffb600', // Dorado/Amarillo institucional
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #001f3f;
+            background-image: linear-gradient(rgba(0, 31, 63, 0.8), rgba(0, 31, 63, 0.9)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .transition-transform {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Nuevos estilos para FAQ y animaciones */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: sweep .4s ease-in-out;
+        }
+        @keyframes sweep {
+            0%    {opacity: 0; transform: translateY(-10px)}
+            100%  {opacity: 1; transform: translateY(0)}
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent text-white py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-12">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <i class="fa-solid fa-shield-halved text-3xl text-brand-accent"></i>
+                    <div>
+                        <span class="font-bold text-xl tracking-tight block leading-none">CGDL</span>
+                        <span class="text-xs uppercase tracking-wider text-gray-300 font-semibold leading-none">Ciberseguridad</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="#inicio" class="text-sm font-semibold hover:text-brand-accent transition-colors">Inicio</a>
+                    <a href="#que-es" class="text-sm font-semibold hover:text-brand-accent transition-colors">¿Qué es?</a>
+                    <a href="#peligros" class="text-sm font-semibold hover:text-brand-accent transition-colors">Peligros</a>
+                    <a href="#modulos" class="text-sm font-semibold hover:text-brand-accent transition-colors">Módulos</a>
+                    <a href="#recursos" class="text-sm font-semibold hover:text-brand-accent transition-colors">Recursos</a>
+                    <a href="#prevencion" class="text-sm font-semibold hover:text-brand-accent transition-colors">Prevención</a>
+                    <a href="#contacto" class="bg-brand-accent text-brand-blue px-5 py-2 rounded-full font-bold text-sm hover:bg-white transition-colors shadow-lg">Reportar Incidente</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-accent focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-blue border-t border-blue-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-xl">
+                <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-accent">Inicio</a>
+                <a href="#que-es" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-accent">¿Qué es?</a>
+                <a href="#peligros" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-accent">Peligros</a>
+                <a href="#modulos" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-accent">Módulos</a>
+                <a href="#recursos" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-accent">Recursos</a>
+                <a href="#prevencion" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-accent">Prevención</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="hero-pattern min-h-screen flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="uppercase tracking-widest text-brand-accent font-bold text-sm mb-4 block">Iniciativa de Alfabetización Digital CGDL</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                    Tu primera línea de defensa es el <span class="text-brand-accent">conocimiento.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10 font-light">
+                    En un mundo hiperconectado, proteger tu información no es opcional. Aprende a identificar amenazas y a navegar con seguridad en el entorno digital de Guadalajara y el mundo.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#que-es" class="bg-brand-accent text-brand-blue px-8 py-3 rounded-full font-bold text-lg hover:bg-white transition-colors shadow-lg shadow-brand-accent/30 flex items-center justify-center gap-2">
+                        Aprende más <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="#prevencion" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-white hover:text-brand-blue transition-colors flex items-center justify-center gap-2">
+                        Guía rápida de seguridad
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative bottom wave -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-16 md:h-24" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,121.22,200.5,114.72,242.41,110.8,283.47,97.77,321.39,56.44Z" fill="#f9fafb"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Estadísticas de Impacto -->
+    <section class="py-12 bg-white border-b border-gray-200 relative z-20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:divide-x md:divide-gray-200">
+                <div class="px-4">
+                    <p class="text-4xl md:text-5xl font-extrabold text-brand-blue mb-2">+85%</p>
+                    <p class="text-sm text-gray-500 font-medium leading-tight">De ciberataques inician con Ingeniería Social</p>
+                </div>
+                <div class="px-4">
+                    <p class="text-4xl md:text-5xl font-extrabold text-brand-blue mb-2">24/7</p>
+                    <p class="text-sm text-gray-500 font-medium leading-tight">Monitoreo activo en la red institucional</p>
+                </div>
+                <div class="px-4">
+                    <p class="text-4xl md:text-5xl font-extrabold text-brand-blue mb-2">15k+</p>
+                    <p class="text-sm text-gray-500 font-medium leading-tight">Servidores y usuarios capacitados en CGDL</p>
+                </div>
+                <div class="px-4">
+                    <p class="text-4xl md:text-5xl font-extrabold text-brand-blue mb-2">0</p>
+                    <p class="text-sm text-gray-500 font-medium leading-tight">Tolerancia a las brechas de seguridad y fugas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ¿Qué es? Section -->
+    <section id="que-es" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff0f?auto=format&fit=crop&q=80" alt="Persona analizando datos de seguridad" class="w-full h-auto object-cover">
+                        <div class="absolute inset-0 bg-brand-blue/20"></div>
+                        <div class="absolute bottom-4 left-4 right-4 glass-card p-4 rounded-xl">
+                            <p class="text-sm font-semibold text-brand-blue flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-green-500"></i> Promoviendo una cultura digital segura en CGDL.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-sm font-bold text-brand-blue uppercase tracking-widest mb-2">Fundamentos</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">¿Qué es la Alfabetización en Ciberseguridad?</h3>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        Es el conjunto de habilidades, conocimientos y concienciación necesarios para que los ciudadanos utilicen las tecnologías de la información de manera segura, responsable y ética.
+                    </p>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        No se trata de ser un experto en informática, sino de comprender los riesgos cotidianos en internet y saber cómo proteger nuestra identidad, nuestro dinero y nuestros dispositivos institucionales y personales.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-brand-light p-3 rounded-lg text-brand-blue">
+                                <i class="fa-solid fa-user-shield text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Protección Personal</h4>
+                                <p class="text-sm text-gray-600">Salvaguarda tus datos personales y privacidad en línea.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-brand-light p-3 rounded-lg text-brand-blue">
+                                <i class="fa-solid fa-building-shield text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Seguridad Institucional</h4>
+                                <p class="text-sm text-gray-600">Prevención de filtraciones en el entorno laboral y de gobierno.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peligros Section -->
+    <section id="peligros" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-sm font-bold text-brand-blue uppercase tracking-widest mb-2">Conoce a tu enemigo</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Principales Amenazas en la Red</h3>
+                <p class="text-gray-600 text-lg">Los ciberdelincuentes utilizan diversas tácticas para engañar a los usuarios. Conocerlas es el primer paso para no caer en ellas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover-lift relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-red-100 rounded-full z-0 transition-transform group-hover:scale-150 duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-red-500 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-red-500/30">
+                            <i class="fa-solid fa-fish"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">Phishing</h4>
+                        <p class="text-gray-600 text-sm">Correos o mensajes falsos que se hacen pasar por instituciones legítimas (bancos, gobierno) para robar tus contraseñas o datos financieros.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover-lift relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-purple-100 rounded-full z-0 transition-transform group-hover:scale-150 duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-purple-500 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-purple-500/30">
+                            <i class="fa-solid fa-bug"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">Malware</h4>
+                        <p class="text-gray-600 text-sm">Software malicioso (virus, troyanos) diseñado para infiltrarse en tu dispositivo y dañar o robar información sin tu consentimiento.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover-lift relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-orange-100 rounded-full z-0 transition-transform group-hover:scale-150 duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-orange-500 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-orange-500/30">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">Ransomware</h4>
+                        <p class="text-gray-600 text-sm">Un tipo de malware que "secuestra" tus archivos cifrándolos, exigiendo el pago de un rescate para recuperar el acceso a tu propia información.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover-lift relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-100 rounded-full z-0 transition-transform group-hover:scale-150 duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-blue-500 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-blue-500/30">
+                            <i class="fa-solid fa-masks-theater"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">Ingeniería Social</h4>
+                        <p class="text-gray-600 text-sm">Manipulación psicológica donde el atacante engaña a la víctima para que revele información confidencial o realice acciones que comprometan su seguridad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Módulos de Aprendizaje Section -->
+    <section id="modulos" class="py-24 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-sm font-bold text-brand-blue uppercase tracking-widest mb-2">Ruta de Capacitación</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Programa de Alfabetización</h3>
+                <p class="text-gray-600 text-lg">Avanza a tu propio ritmo. Nuestro programa está estructurado en niveles para garantizar una comprensión sólida de la seguridad digital aplicable a tus labores diarias.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Nivel Básico -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-2xl transition-all relative group">
+                    <div class="absolute top-0 right-0 bg-gray-200 text-gray-600 text-xs font-bold px-4 py-2 rounded-bl-xl rounded-tr-2xl">Nivel 1</div>
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-blue mb-3">Fundamentos</h4>
+                    <p class="text-gray-600 mb-6 text-sm h-16">Conceptos básicos de higiene digital, reconocimiento de correos falsos y creación de contraseñas seguras.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-700">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Creación de credenciales robustas</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Identificación de Phishing básico</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Uso seguro de dispositivos</li>
+                    </ul>
+                    <a href="#" class="block text-center bg-brand-light text-brand-blue font-bold py-3 rounded-lg hover:bg-brand-blue hover:text-white transition-colors">Iniciar Módulo</a>
+                </div>
+
+                <!-- Nivel Intermedio -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-2 border-brand-accent hover:shadow-2xl transition-all relative group transform md:-translate-y-4">
+                    <div class="absolute top-0 right-0 bg-brand-accent text-brand-blue text-xs font-bold px-4 py-2 rounded-bl-xl rounded-tr-2xl">Nivel 2 (Recomendado)</div>
+                    <div class="w-16 h-16 bg-yellow-100 text-brand-accent rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-blue mb-3">Usuario Defensor</h4>
+                    <p class="text-gray-600 mb-6 text-sm h-16">Protección de datos institucionales, navegación segura y uso correcto de redes Wi-Fi públicas.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-700">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Clasificación de la información</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Ingeniería social avanzada</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Políticas de "Escritorio Limpio"</li>
+                    </ul>
+                    <a href="#" class="block text-center bg-brand-accent text-brand-blue font-bold py-3 rounded-lg hover:bg-yellow-400 transition-colors shadow-md">Iniciar Módulo</a>
+                </div>
+
+                <!-- Nivel Avanzado -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-2xl transition-all relative group">
+                    <div class="absolute top-0 right-0 bg-brand-blue text-white text-xs font-bold px-4 py-2 rounded-bl-xl rounded-tr-2xl">Nivel 3</div>
+                    <div class="w-16 h-16 bg-blue-100 text-brand-blue rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-blue mb-3">Enlace de Seguridad</h4>
+                    <p class="text-gray-600 mb-6 text-sm h-16">Para líderes de área. Gestión de riesgos, respuesta a incidentes y cumplimiento normativo.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-700">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Protocolos de reporte de brechas</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Normativa de protección de datos</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-accent mt-1"></i> Auditoría básica de accesos</li>
+                    </ul>
+                    <a href="#" class="block text-center bg-brand-light text-brand-blue font-bold py-3 rounded-lg hover:bg-brand-blue hover:text-white transition-colors">Iniciar Módulo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prevención Section -->
+    <section id="prevencion" class="py-20 bg-brand-blue text-white relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-blue-800 rounded-full opacity-50 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-brand-accent rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="text-brand-accent font-bold uppercase tracking-widest mb-2">Buenas Prácticas</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold mb-6">¿Cómo evitar ser víctima?</h3>
+                    <p class="text-blue-200 text-lg mb-8">
+                        La seguridad perfecta no existe, pero aplicar estas reglas básicas reduce drásticamente el riesgo de sufrir un ciberataque en tu día a día.
+                    </p>
+
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-brand-accent text-brand-blue rounded-full p-1 w-6 h-6 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-check text-sm font-bold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Crea contraseñas robustas</h4>
+                                <p class="text-blue-200 text-sm">Usa combinaciones de al menos 12 caracteres, incluyendo letras, números y símbolos. No uses la misma contraseña para todo. Considera usar un gestor de contraseñas.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-brand-accent text-brand-blue rounded-full p-1 w-6 h-6 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-check text-sm font-bold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Activa la Verificación en Dos Pasos (2FA)</h4>
+                                <p class="text-blue-200 text-sm">Añade una capa extra de seguridad. Incluso si descubren tu contraseña, necesitarán un código enviado a tu móvil para acceder.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-brand-accent text-brand-blue rounded-full p-1 w-6 h-6 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-check text-sm font-bold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Piensa antes de hacer clic</h4>
+                                <p class="text-blue-200 text-sm">Desconfía de correos urgentes, ofertas increíbles o enlaces de remitentes desconocidos. Verifica siempre la dirección del remitente y la URL.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-brand-accent text-brand-blue rounded-full p-1 w-6 h-6 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-check text-sm font-bold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Mantén todo actualizado</h4>
+                                <p class="text-blue-200 text-sm">Actualiza tu sistema operativo, navegador y antivirus. Las actualizaciones suelen incluir parches para vulnerabilidades de seguridad recién descubiertas.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="lg:w-1/2 w-full">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1614064641913-6b71a2eaaebb?auto=format&fit=crop&q=80" alt="Candado digital seguridad" class="rounded-2xl shadow-2xl w-full object-cover border-4 border-white/10 h-[500px]">
+                        
+                        <!-- Floating info box -->
+                        <div class="absolute -left-6 md:-left-12 top-1/2 transform -translate-y-1/2 glass-card p-6 rounded-xl max-w-xs shadow-2xl border-l-4 border-brand-accent hidden sm:block">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="bg-red-100 p-3 rounded-full text-red-600">
+                                    <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                                </div>
+                                <h5 class="font-bold text-gray-900 leading-tight">¿Dudas de un enlace?</h5>
+                            </div>
+                            <p class="text-gray-600 text-sm">Nunca ingreses tus datos. Ve directamente a la página oficial escribiendo la dirección en tu navegador.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recursos Descargables Section -->
+    <section id="recursos" class="py-24 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-sm font-bold text-brand-blue uppercase tracking-widest mb-2">Caja de Herramientas</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Recursos Institucionales</h3>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 text-brand-blue font-bold hover:text-brand-accent transition-colors flex items-center gap-2">
+                    Ver todos los recursos <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Recurso 1 -->
+                <div class="border border-gray-200 rounded-xl p-6 hover:border-brand-accent hover:shadow-lg transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-red-50 text-red-500 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:bg-red-500 group-hover:text-white transition-colors">
+                        <i class="fa-regular fa-file-pdf"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">Manual de Ciberhigiene</h4>
+                    <p class="text-xs text-gray-500 mb-4">Guía paso a paso para asegurar tus cuentas gubernamentales. (PDF, 2.4 MB)</p>
+                    <span class="text-sm font-semibold text-brand-blue group-hover:text-brand-accent transition-colors">Descargar <i class="fa-solid fa-download ml-1"></i></span>
+                </div>
+                
+                <!-- Recurso 2 -->
+                <div class="border border-gray-200 rounded-xl p-6 hover:border-brand-accent hover:shadow-lg transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">Infografía: Phishing</h4>
+                    <p class="text-xs text-gray-500 mb-4">Póster imprimible para oficinas sobre cómo detectar correos falsos. (PNG, 1.1 MB)</p>
+                    <span class="text-sm font-semibold text-brand-blue group-hover:text-brand-accent transition-colors">Descargar <i class="fa-solid fa-download ml-1"></i></span>
+                </div>
+
+                <!-- Recurso 3 -->
+                <div class="border border-gray-200 rounded-xl p-6 hover:border-brand-accent hover:shadow-lg transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-green-50 text-green-500 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">Checklist Home Office</h4>
+                    <p class="text-xs text-gray-500 mb-4">Verifica tu entorno de red doméstico antes de conectarte a la VPN. (PDF, 0.8 MB)</p>
+                    <span class="text-sm font-semibold text-brand-blue group-hover:text-brand-accent transition-colors">Descargar <i class="fa-solid fa-download ml-1"></i></span>
+                </div>
+
+                <!-- Recurso 4 -->
+                <div class="border border-gray-200 rounded-xl p-6 hover:border-brand-accent hover:shadow-lg transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-purple-50 text-purple-500 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">Cápsulas de Seguridad</h4>
+                    <p class="text-xs text-gray-500 mb-4">Videos cortos de 1 minuto sobre protección de datos personales. (Portal Externo)</p>
+                    <span class="text-sm font-semibold text-brand-blue group-hover:text-brand-accent transition-colors">Ver videos <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-brand-blue uppercase tracking-widest mb-2">Soporte</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Preguntas Frecuentes</h3>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Pregunta 1 -->
+                <details class="group bg-white rounded-xl shadow-sm border border-gray-200 cursor-pointer">
+                    <summary class="flex items-center justify-between p-6 font-semibold text-gray-900">
+                        <span>¿Qué hago si creo que mi computadora institucional tiene un virus?</span>
+                        <span class="transition duration-300 group-open:-rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brand-blue"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                        Desconecta el equipo de la red (apaga el Wi-Fi o desconecta el cable de red inmediatamente) pero <strong>no lo apagues</strong>. Llama de inmediato a la mesa de ayuda de la Dirección de Tecnologías para que aíslen el incidente de forma remota.
+                    </div>
+                </details>
+
+                <!-- Pregunta 2 -->
+                <details class="group bg-white rounded-xl shadow-sm border border-gray-200 cursor-pointer">
+                    <summary class="flex items-center justify-between p-6 font-semibold text-gray-900">
+                        <span>¿Puedo usar mi correo personal para enviar documentos del trabajo?</span>
+                        <span class="transition duration-300 group-open:-rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brand-blue"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                        <strong>No.</strong> Por normativas de protección de datos y confidencialidad de la CGDL, toda la información institucional debe transitar y almacenarse exclusivamente en las plataformas oficiales (correo institucional y nube oficial) para evitar fugas de información.
+                    </div>
+                </details>
+
+                <!-- Pregunta 3 -->
+                <details class="group bg-white rounded-xl shadow-sm border border-gray-200 cursor-pointer">
+                    <summary class="flex items-center justify-between p-6 font-semibold text-gray-900">
+                        <span>Recibí un correo del "Administrador de Sistemas" pidiendo mi contraseña.</span>
+                        <span class="transition duration-300 group-open:-rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brand-blue"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                        Ningún administrador, técnico o directivo te pedirá jamás tu contraseña por correo electrónico, teléfono o mensaje de texto. Si recibes esto, es un ataque de <em>Phishing</em>. Repórtalo reenviando el mensaje sospechoso a seguridad.ti@cgdl.gob.mx.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Reportes / CTA -->
+    <section id="contacto" class="py-16 bg-brand-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-blue mb-4">¿Has detectado una amenaza o fuiste víctima?</h2>
+            <p class="text-brand-blue/80 text-lg mb-8 max-w-2xl mx-auto font-medium">
+                La pronta acción es crucial. Si identificas correos sospechosos o crees que tus credenciales de la CGDL han sido comprometidas, repórtalo inmediatamente.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="bg-brand-blue text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-900 transition-colors shadow-xl flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-headset"></i> Contactar a Soporte TI
+                </a>
+                <a href="#" class="bg-white text-brand-blue px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition-colors shadow-xl flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-book"></i> Ver Manual de Procedimientos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 border-b border-gray-800 pb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4 text-white">
+                        <i class="fa-solid fa-shield-halved text-2xl text-brand-accent"></i>
+                        <span class="font-bold text-xl tracking-tight">CGDL Ciberseguridad</span>
+                    </div>
+                    <p class="text-sm mb-4 max-w-sm">
+                        Iniciativa de concienciación y alfabetización digital para proteger la información gubernamental y ciudadana. La seguridad es responsabilidad de todos.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#inicio" class="hover:text-brand-accent transition-colors">Inicio</a></li>
+                        <li><a href="#que-es" class="hover:text-brand-accent transition-colors">¿Qué es?</a></li>
+                        <li><a href="#peligros" class="hover:text-brand-accent transition-colors">Peligros</a></li>
+                        <li><a href="#prevencion" class="hover:text-brand-accent transition-colors">Prevención</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Recursos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Políticas de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Términos de Uso</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Directorio Institucional</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Iniciativa CGDL - Ciudad Creativa Digital / Gobierno Municipal. Todos los derechos reservados.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-lg"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-lg"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-lg"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('bg-brand-blue', 'py-2', 'shadow-lg');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('bg-brand-blue', 'py-2', 'shadow-lg');
+            }
+        });
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            // Change background of navbar if opening menu at top
+            if(!menu.classList.contains('hidden') && window.scrollY <= 50){
+                 navbar.classList.remove('bg-transparent');
+                 navbar.classList.add('bg-brand-blue');
+            } else if (menu.classList.contains('hidden') && window.scrollY <= 50) {
+                 navbar.classList.add('bg-transparent');
+                 navbar.classList.remove('bg-brand-blue');
+            }
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
